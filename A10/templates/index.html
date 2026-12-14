@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChEMBL Compound Search</title>
+    <script defer src="{{ url_for('static', filename='search.js') }}"></script>
+</head>
+<body>
+    <main>
+        <h1>ChEMBL Compound Search</h1>
+        <form id="search-form" action="{{ url_for('search') }}" method="post">
+            <label for="smiles">Enter SMILES</label>
+            <input id="smiles" name="smiles" type="text" required maxlength="2000"
+                   spellcheck="false" autocomplete="off" placeholder="O=C(O)CC(O)C(=O)O">
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="status" role="status"></p>
+        <section id="compound" hidden>
+            <h2>Compound information</h2>
+            <dl id="properties"></dl>
+        </section>
+
+        <section id="preview" hidden>
+            <h2>3D structure</h2>
+            <img id="molecule" alt="Ball-and-stick model of the submitted molecule"
+                 width="640" height="480" style="max-width: 100%; height: auto">
+        </section>
+        <noscript>Enable JavaScript to search for compounds.</noscript>
+    </main>
+</body>
+</html>
